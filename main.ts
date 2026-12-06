@@ -15,6 +15,9 @@ if (EXCUSE.trim().length === 0) {
 if (/[\r\n]/.test(EXCUSE)) {
   throw new Error("entry must be a single line");
 }
+if (EXCUSE !== EXCUSE.trim()) {
+  throw new Error("entry must not have leading or trailing whitespace");
+}
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), EXCUSE, "utf8");
